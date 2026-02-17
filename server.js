@@ -20,6 +20,10 @@ mqttClient.on("error", (err) => {
   console.error("MQTT Error:", err);
 });
 
+app.get("/ping", (req, res) => {
+  res.send("OK");
+});
+
 app.post("/publish", (req, res) => {
 
   const payload = JSON.stringify(req.body);
